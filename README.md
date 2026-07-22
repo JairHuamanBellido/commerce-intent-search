@@ -6,8 +6,6 @@ Intent-aware e-commerce search lab for evaluating how lexical OpenSearch satisfi
 
 This repository is a practical learning and evidence project. It uses a small product-search application to make search quality visible through query intent, relevance judgments, metrics, and failure analysis.
 
-The goal is not only to build search UI. The goal is to practice Staff Engineer-level search judgment:
-
 - Define user intent before choosing technology.
 - Measure current lexical behavior before adding model complexity.
 - Separate catalog-data, query-understanding, retrieval, ranking, and presentation failures.

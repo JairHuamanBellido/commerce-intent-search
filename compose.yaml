@@ -12,7 +12,7 @@ services:
       - http.cors.allow-methods=OPTIONS,HEAD,GET,POST,PUT,DELETE
       - discovery.type=single-node
       - bootstrap.memory_lock=true
-      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
+      - 'OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m'
       - plugins.security.disabled=true
       - plugins.security.ssl.http.enabled=false
       - plugins.security.ssl.transport.enabled=false
@@ -28,12 +28,16 @@ services:
     volumes:
       - commerce-intent-search-data:/usr/share/opensearch/data
     ports:
-      - "${OPENSEARCH_HTTP_PORT}:9200"
-      - "${OPENSEARCH_PERFORMANCE_ANALYZER_PORT}:9600"
+      - '${OPENSEARCH_HTTP_PORT}:9200'
+      - '${OPENSEARCH_PERFORMANCE_ANALYZER_PORT}:9600'
     networks:
       - commerce-intent-search-net
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' || exit 1"]
+      test:
+        [
+          'CMD-SHELL',
+          "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' || exit 1"
+        ]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -45,18 +49,18 @@ services:
       - OPENSEARCH_HOSTS=["http://opensearch:9200"]
       - DISABLE_SECURITY_DASHBOARDS_PLUGIN=true
     ports:
-      - "${OPENSEARCH_DASHBOARDS_PORT}:5601"
+      - '${OPENSEARCH_DASHBOARDS_PORT}:5601'
     networks:
       - commerce-intent-search-net
     depends_on:
       opensearch:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:5601/api/status || exit 1"]
+      test: ['CMD-SHELL', 'curl -f http://localhost:5601/api/status || exit 1']
       interval: 30s
       timeout: 10s
       retries: 5
-    
+
 volumes:
   commerce-intent-search-data:
     driver: local
